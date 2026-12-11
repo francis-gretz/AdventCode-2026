@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CommonTools/CommonTools.csproj" />
+  <Project Path="day01/source/day01.csproj" />
+</Solution>
