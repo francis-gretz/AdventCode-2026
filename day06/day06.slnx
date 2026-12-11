@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="tests/day06-Tests.csproj" />
+  </Folder>
+  <Project Path="source/day06.csproj" />
+  <!-- <Project Path="tests/day06-Tests.csproj" /> -->
+</Solution>
