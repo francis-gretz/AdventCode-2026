@@ -12,11 +12,9 @@ public static class Part1
         HashSet<int> numberReachables = [];
 
         foreach (var operation1 in map.Operations)
-        // foreach (var operation1 in map.Operations.Where(op => op.Type == OperationType.Digit))
         {
             Logger.Info($"----------------");
 
-            // var value1 = operation1?.Operator1 ?? 0;
             var value1 = OperationUtils.ApplyOperator(0, operation1);
             numberReachables.Add(value1);
 
