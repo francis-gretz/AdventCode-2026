@@ -26,14 +26,14 @@ public static class Parser
 
             if (strippedLine.Contains('*'))
             {
-                var operatorM1 = nuint.Parse(strippedLine.Replace("*", ""));
+                var operatorM1 = int.Parse(strippedLine.Replace("*", ""));
                 operations.Add(new Operation(OperationType.Multiply, operatorM1, null));
                 continue;
             }
 
             if (strippedLine.Contains('/'))
             {
-                var operatorD1 = nuint.Parse(strippedLine.Replace("/", ""));
+                var operatorD1 = int.Parse(strippedLine.Replace("/", ""));
                 operations.Add(new Operation(OperationType.Divide, operatorD1, null));
                 continue;
             }
@@ -41,13 +41,13 @@ public static class Parser
             if (strippedLine.Contains("->"))
             {
                 var operators = strippedLine.Split("->");
-                var operatorR1 = nuint.Parse(operators[0]);
-                var operatorR2 = nuint.Parse(operators[1]);
+                var operatorR1 = int.Parse(operators[0]);
+                var operatorR2 = int.Parse(operators[1]);
                 operations.Add(new Operation(OperationType.Replace, operatorR1, operatorR2));
                 continue;
             }
 
-            var operatorG1 = nuint.Parse(strippedLine);
+            var operatorG1 = int.Parse(strippedLine);
             operations.Add(new Operation(OperationType.Digit, operatorG1, null));
         }
 

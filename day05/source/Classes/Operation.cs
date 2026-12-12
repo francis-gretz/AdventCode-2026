@@ -9,11 +9,11 @@ public class Operation
 
     public OperationType Type { get; set; }
 
-    public nuint? Operator1 { get; set; }
+    public int? Operator1 { get; set; }
 
-    public nuint? Operator2 { get; set; }
+    public int? Operator2 { get; set; }
 
-    public Operation(OperationType operationType, nuint? operator1, nuint? operator2)
+    public Operation(OperationType operationType, int? operator1, int? operator2)
     {
         Type = operationType;
         Operator1 = operator1;
@@ -22,19 +22,38 @@ public class Operation
 
     public override string ToString()
     {
+        if (Type == OperationType.Octal)
+        {
+            return "[oct]";
+        }
+        if (Type == OperationType.BackSpace)
+        {
+            return "[bksp]";
+        }
+
         var sb = new StringBuilder();
 
-        sb.Append($"(Type: {Type}");
+        sb.Append('[');
+
+        if (Type == OperationType.Multiply)
+        {
+            sb.Append('*');
+        }
+        if (Type == OperationType.Divide)
+        {
+            sb.Append('/');
+        }
+
         if (Operator1 != null)
         {
-            sb.Append($" - Op1: {Operator1}");
+            sb.Append($"{Operator1}");
         }
         if (Operator2 != null)
         {
-            sb.Append($" - Op2: {Operator2}");
+            sb.Append($"->{Operator2}");
         }
 
-        sb.Append(')');
+        sb.Append(']');
 
         return sb.ToString();
     }

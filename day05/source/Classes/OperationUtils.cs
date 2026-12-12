@@ -6,7 +6,7 @@ public static class OperationUtils
 {
     private static readonly ILogger Logger = LogManager.GetCurrentClassLogger();
 
-    public static nuint ApplyOperator(nuint value, Operation operation)
+    public static int ApplyOperator(int value, Operation operation)
     {
         // Logger.Info($"ApplyOperator - value: {value}");
         // operation.Print();
@@ -36,13 +36,13 @@ public static class OperationUtils
         }
     }
 
-    public static nuint ToOctal(nuint decimalValue)
+    public static int ToOctal(int decimalValue)
     {
         var octal = Convert.ToString((int)decimalValue, 8);
-        return nuint.Parse(octal);
+        return int.Parse(octal);
     }
 
-    public static nuint Replace(nuint value, Operation operation)
+    public static int Replace(int value, Operation operation)
     {
         var oldValue = operation.Operator1?.ToString() ?? "0";
         var newValue = operation.Operator2.ToString();
@@ -50,10 +50,10 @@ public static class OperationUtils
         var text = value.ToString();
         var replacedText = text.Replace(oldValue, newValue);
 
-        return nuint.Parse(replacedText);
+        return int.Parse(replacedText);
     }
 
-    public static nuint Digit(nuint value, Operation operation)
+    public static int Digit(int value, Operation operation)
     {
         if (value == 0)
         {
@@ -63,7 +63,7 @@ public static class OperationUtils
         return (value * 10) + operation.Operator1 ?? 0;
     }
 
-    public static nuint Multiply(nuint value, Operation operation)
+    public static int Multiply(int value, Operation operation)
     {
         if (value == 0)
         {
@@ -73,12 +73,12 @@ public static class OperationUtils
         return value * operation.Operator1 ?? 0;
     }
 
-    public static nuint Divide(nuint value, Operation operation)
+    public static int Divide(int value, Operation operation)
     {
         return value / operation.Operator1 ?? 1;
     }
 
-    public static nuint BackSpace(nuint value)
+    public static int BackSpace(int value)
     {
         var text = value.ToString();
         if (string.IsNullOrWhiteSpace(text))
@@ -91,6 +91,6 @@ public static class OperationUtils
             return 0;
         }
 
-        return nuint.Parse(text[..^1]);
+        return int.Parse(text[..^1]);
     }
 }

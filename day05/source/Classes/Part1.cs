@@ -7,41 +7,46 @@ public static class Part1
 {
     private static readonly ILogger Logger = LogManager.GetCurrentClassLogger();
 
-    public static nuint GetSumReachables(Map map)
+    public static int GetSumReachables(Map map)
     {
-        HashSet<nuint> numberReachables = [];
+        HashSet<int> numberReachables = [];
 
-        foreach (var operation1 in map.Operations.Where(op => op.Type == OperationType.Digit))
+        foreach (var operation1 in map.Operations)
+        // foreach (var operation1 in map.Operations.Where(op => op.Type == OperationType.Digit))
         {
             Logger.Info($"----------------");
 
-            nuint value1 = operation1?.Operator1 ?? 0;
+            // var value1 = operation1?.Operator1 ?? 0;
+            var value1 = OperationUtils.ApplyOperator(0, operation1);
+            numberReachables.Add(value1);
 
             foreach (var operation2 in map.Operations)
             {
                 var value2 = OperationUtils.ApplyOperator(value1, operation2);
+                numberReachables.Add(value2);
 
                 foreach (var operation3 in map.Operations)
                 {
+                    Logger.Info($"----------------");
+
                     var value3 = OperationUtils.ApplyOperator(value2, operation3);
-                    Logger.Info($"2 - {operation1} - {value1} - {operation2} - {value2} - {operation3} - {value3}");
+                    Logger.Info($"   - {operation1} = {value1}");
+                    Logger.Info($"   - {operation2} = {value2}");
+                    Logger.Info($"   - {operation3} - {value3}");
 
                     numberReachables.Add(value3);
                 }
             }
         }
 
-        nuint sum = 0;
+        var sb = new StringBuilder();
+        int sum = 0;
         foreach (var item in numberReachables)
         {
+            sb.Append(item.ToString() + " ");
             sum += item;
         }
 
-        var sb = new StringBuilder();
-        foreach (var number in numberReachables)
-        {
-            sb.Append(number.ToString() + " ");
-        }
         Logger.Info($"numberReachables - {sb}: {sum}");
 
         return sum;
