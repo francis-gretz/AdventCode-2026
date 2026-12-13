@@ -1,21 +1,56 @@
-// using NLog;
+using NLog;
 
-// namespace day11.Classes;
+namespace day11.Classes;
 
-// public static class Part2
-// {
-//     private static readonly ILogger Logger = LogManager.GetCurrentClassLogger();
+public static class Part2
+{
+    private static readonly ILogger Logger = LogManager.GetCurrentClassLogger();
 
-//     public static int GetTotalNumberOfRequiredInstructions(Map map)
-//     {
-//         var barcodeUnique = string.Concat(map.Barcodes);
+    public static long GetHowManyLocationIdsProduceNumber(Map map, long initialValue)
+    {
+        Queue<long> queue = new();
+        queue.Enqueue(initialValue);
 
-//         var barcode = new Barcode(barcodeUnique);
+        var reversedInstructions = map.Instructions.AsEnumerable().Reverse().ToList();
 
-//         var totalNumberOfRequiredInstructions = barcode.GetNumberOfRequiredInstructions();
+        ProcessInstruction(reversedInstructions, queue);
 
-//         Logger.Info($"Barcode: {barcode.Instructions} - Number of required instructions: {totalNumberOfRequiredInstructions}");
+        var result = queue.ToHashSet().Count;
 
-//         return totalNumberOfRequiredInstructions;
-//     }
-// }
+        return result;
+    }
+
+    private static void ProcessInstruction(
+        List<Instruction> reversedInstructions,
+        Queue<long> queue
+    )
+    {
+        Queue<long> instructionQueue = new();
+
+        while (queue.Count > 0)
+        {
+            var currentValue = queue.Dequeue();
+
+            foreach (var instruction in reversedInstructions)
+            {
+                var nextValue = instruction.GetValue(currentValue);
+
+                instructionQueue.Enqueue(nextValue);
+
+                Logger.Info($"instruction: {instruction}");
+                Logger.Info($"currentValue: {nextValue}");
+                Logger.Info($"");
+            }
+        }
+
+        queue = instructionQueue;
+    }
+}
+
+
+// 2026 + 359 = 2385
+
+// if (acc >= 2385)
+//   acc
+// else
+//   4769..2385

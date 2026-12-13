@@ -78,4 +78,32 @@ public class Instruction(Operation operation, long number, Condition? condition,
 
         return Number - currentValue;
     }
+
+    public List<Range> GetReverseValues(long currentValue)
+    {
+        return [];
+
+        /*
+                if (Condition != null)
+                {
+                    if (!Condition.IsConditionTrue(currentValue))
+                    {
+                        return currentValue;
+                    }
+                }
+        
+                if (Operation == Operation.Add)
+                {
+                    var reverse = currentValue - Number;
+                    new
+                }
+        
+                if (IsFirstAcc)
+                {
+                    return currentValue - Number;
+                }
+        
+                return Number - currentValue;
+                */
+    }
 }
