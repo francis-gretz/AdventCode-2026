@@ -20,5 +20,9 @@ public class Map(int maxY, int maxX, List<Position> positions)
         Logger.Info($"*** Number of positions: {Positions.Count}");
         Logger.Info($"*** Number of squares: {Squares.Count}");
         Logger.Info("");
+
+        BoardPrinter.Print(this);
+        Logger.Info("");
+        Logger.Info("");
     }
 }

@@ -10,7 +10,7 @@ internal class Program
     {
         InitLog();
 
-        // var fileName = "input0.txt";
+        // // var fileName = "input0.txt";
         // var fileName = "input1.txt";
         // var fileName = "input2.txt";
         // var fileName = "input3.txt";
@@ -23,16 +23,16 @@ internal class Program
         var map = Parser.GetMap(fileName);
         map.Print();
 
-        var resultPart1 = Part1.GetSquares(map);
-        Logger.Info("");
-        Logger.Info("");
-        Logger.Info($"Part1 result: {resultPart1}");
-        Beep();
-
-        // var resultPart2 = Part2.GetTotalDistance(map);
+        // var resultPart1 = Part1.GetSquares(map);
         // Logger.Info("");
         // Logger.Info("");
-        // Logger.Info($"Part2 result: {resultPart2}");
+        // Logger.Info($"Part1 result: {resultPart1}");
         // Beep();
+
+        var resultPart2 = Part2.GetSquares(map);
+        Logger.Info("");
+        Logger.Info("");
+        Logger.Info($"Part2 result: {resultPart2}");
+        Beep();
     }
 }
