@@ -4,9 +4,7 @@ public static class Parser
 {
     public static Map GetMap(string fileName)
     {
-        var lines = File
-            .ReadAllLines(fileName)
-            .ToList();
+        var lines = File.ReadAllLines(fileName).ToList();
 
         var barcodes = lines.Select(line => new Barcode(line)).ToList();
 

@@ -11,6 +11,7 @@ internal class Program
         InitLog();
 
         // var fileName = "input0.txt";
+        // var fileName = "input1.txt";
         var fileName = "inputA.txt";
 
         var start = DateTime.Now;

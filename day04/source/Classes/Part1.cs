@@ -22,3 +22,4 @@ public static class Part1
         return totalNumberOfRequiredInstructions;
     }
 }
+F
