@@ -19,16 +19,16 @@ internal class Program
         var map = Parser.GetMap(fileName);
         map.Print();
 
-        var resultPart1 = Part1.GetSumReachables(map);
-        Logger.Info("");
-        Logger.Info("");
-        Logger.Info($"Part1 result: {resultPart1}");
-        Beep();
-
-        // var resultPart2 = Part2.GetSumReachables(map);
+        // var resultPart1 = Part1.GetSumReachables(map);
         // Logger.Info("");
         // Logger.Info("");
-        // Logger.Info($"Part2 result: {resultPart2}");
+        // Logger.Info($"Part1 result: {resultPart1}");
         // Beep();
+
+        var resultPart2 = Part2.GetSumReachables(map);
+        Logger.Info("");
+        Logger.Info("");
+        Logger.Info($"Part2 result: {resultPart2}");
+        Beep();
     }
 }

@@ -1,21 +1,48 @@
-// using NLog;
+using NLog;
 
-// namespace day05.Classes;
+namespace day05.Classes;
 
-// public static class Part2
-// {
-//     private static readonly ILogger Logger = LogManager.GetCurrentClassLogger();
+public static class Part2
+{
+    private static readonly ILogger Logger = LogManager.GetCurrentClassLogger();
 
-//     public static int GetTotalNumberOfRequiredInstructions(Map map)
-//     {
-//         var barcodeUnique = string.Concat(map.Barcodes);
+    public static int GetSumReachables(Map map)
+    {
+        var computedValues = new HashSet<int> { 0 };
 
-//         var barcode = new Barcode(barcodeUnique);
+        while (true)
+        {
+            var nextValues = new HashSet<int>(computedValues);
 
-//         var totalNumberOfRequiredInstructions = barcode.GetNumberOfRequiredInstructions();
+            foreach (var screen in computedValues)
+            {
+                foreach (var result in ApplyOperation(screen, map.Operations))
+                {
+                    nextValues.Add(result);
+                }
+            }
 
-//         Logger.Info($"Barcode: {barcode.Instructions} - Number of required instructions: {totalNumberOfRequiredInstructions}");
+            if (nextValues.Count == computedValues.Count)
+            {
+                break;
+            }
 
-//         return totalNumberOfRequiredInstructions;
-//     }
-// }
+            computedValues = nextValues;
+        }
+
+        return computedValues.Sum();
+    }
+
+    private static IEnumerable<int> ApplyOperation(int currentValue, List<Operation> operations)
+    {
+        foreach (var operation in operations)
+        {
+            var result = OperationUtils.ApplyOperation(currentValue, operation);
+
+            if (result < 10000)
+            {
+                yield return result;
+            }
+        }
+    }
+}

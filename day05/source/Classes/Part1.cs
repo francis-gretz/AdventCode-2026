@@ -15,19 +15,19 @@ public static class Part1
         {
             Logger.Info($"----------------");
 
-            var value1 = OperationUtils.ApplyOperator(0, operation1);
+            var value1 = OperationUtils.ApplyOperation(0, operation1);
             numberReachables.Add(value1);
 
             foreach (var operation2 in map.Operations)
             {
-                var value2 = OperationUtils.ApplyOperator(value1, operation2);
+                var value2 = OperationUtils.ApplyOperation(value1, operation2);
                 numberReachables.Add(value2);
 
                 foreach (var operation3 in map.Operations)
                 {
                     Logger.Info($"----------------");
 
-                    var value3 = OperationUtils.ApplyOperator(value2, operation3);
+                    var value3 = OperationUtils.ApplyOperation(value2, operation3);
                     Logger.Info($"   - {operation1} = {value1}");
                     Logger.Info($"   - {operation2} = {value2}");
                     Logger.Info($"   - {operation3} - {value3}");

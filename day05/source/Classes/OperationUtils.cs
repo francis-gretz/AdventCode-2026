@@ -6,34 +6,18 @@ public static class OperationUtils
 {
     private static readonly ILogger Logger = LogManager.GetCurrentClassLogger();
 
-    public static int ApplyOperator(int value, Operation operation)
+    public static int ApplyOperation(int value, Operation operation)
     {
-        // Logger.Info($"ApplyOperator - value: {value}");
-        // operation.Print();
-
-        switch (operation.Type)
+        return operation.Type switch
         {
-            case OperationType.Digit:
-                return Digit(value, operation);
-
-            case OperationType.Octal:
-                return ToOctal(value);
-
-            case OperationType.Replace:
-                return Replace(value, operation);
-
-            case OperationType.Multiply:
-                return Multiply(value, operation);
-
-            case OperationType.Divide:
-                return Divide(value, operation);
-
-            case OperationType.BackSpace:
-                return BackSpace(value);
-
-            default:
-                return value;
-        }
+            OperationType.Digit => Digit(value, operation),
+            OperationType.Octal => ToOctal(value),
+            OperationType.Replace => Replace(value, operation),
+            OperationType.Multiply => Multiply(value, operation),
+            OperationType.Divide => Divide(value, operation),
+            OperationType.BackSpace => BackSpace(value),
+            _ => value,
+        };
     }
 
     public static int ToOctal(int decimalValue)
