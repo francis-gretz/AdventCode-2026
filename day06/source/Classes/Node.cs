@@ -2,18 +2,36 @@ using NLog;
 
 namespace day06.Classes;
 
-public class Node(string name, HashSet<string> neighbours)
+public class Node(int name, List<int> neighbours) : IComparable<Node>
 {
     private static readonly ILogger Logger = LogManager.GetCurrentClassLogger();
 
-    public string Name { get; set; } = name;
+    public int Name { get; set; } = name;
 
-    public HashSet<string> Neighbours { get; set; } = neighbours;
+    public List<int> Neighbours { get; set; } = neighbours;
 
-    public void AddNeighbour(string neighbour) => Neighbours.Add(neighbour);
+    public int Deg => Neighbours.Count;
+
+    public void AddNeighbour(int neighbour)
+    {
+        if (!Neighbours.Contains(neighbour))
+        {
+            Neighbours.Add(neighbour);
+        }
+    }
+
+    public int CompareTo(Node? other)
+    {
+        if (other is null)
+        {
+            return 1;
+        }
+
+        return this.Name.CompareTo(other.Name);
+    }
 
     public void Print()
     {
-        Logger.Info($"{Name}->{string.Join(",", Neighbours)}");
+        Logger.Info($"{Name} -> {string.Join(",", Neighbours)}    -> Deg: {Deg}");
     }
 }

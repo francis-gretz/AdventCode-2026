@@ -10,29 +10,25 @@ internal class Program
     {
         InitLog();
 
-        // var fileName = "input0.txt";
-        var fileName = "inputA.txt";
+        var fileName = "input0.txt";
+        // var fileName = "inputA.txt";
 
         var start = DateTime.Now;
         Logger.Info($"start: {start}");
 
         var map = Parser.GetMap(fileName);
-        // map.Print();
-        foreach (var (node, neighbours) in map.OrderBy(x => x.Key))
-        {
-            Logger.Info($"{node}->{string.Join(",", neighbours)}");
-        }
+        map.Print();
 
-        var resultPart1 = Part1.GetMiddle(map);
-        Logger.Info("");
-        Logger.Info("");
-        Logger.Info($"Part1 result: {resultPart1}");
-        Beep();
-
-        // var resultPart2 = Part2.GetSumReachables(map);
+        // var resultPart1 = Part1.GetMiddle(map);
         // Logger.Info("");
         // Logger.Info("");
-        // Logger.Info($"Part2 result: {resultPart2}");
+        // Logger.Info($"Part1 result: {resultPart1}");
         // Beep();
+
+        var resultPart2 = Part2.GetPositionLight2026(map);
+        Logger.Info("");
+        Logger.Info("");
+        Logger.Info($"Part2 result: {resultPart2}");
+        Beep();
     }
 }

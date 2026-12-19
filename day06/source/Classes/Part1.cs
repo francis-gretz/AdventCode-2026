@@ -15,6 +15,11 @@ public static class Part1
         var result = GraphCenterFinder.FindGraphCenter(nodes);
         return string.Join("----", result);
     }
+
+    public static void GetCoordinatesLight2026()
+    {
+        
+    }
 }
 
 public static class GraphCenterFinder

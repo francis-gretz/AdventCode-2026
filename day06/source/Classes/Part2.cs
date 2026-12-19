@@ -1,21 +1,19 @@
-// using NLog;
+using NLog;
 
-// namespace day06.Classes;
+namespace day06.Classes;
 
-// public static class Part2
-// {
-//     private static readonly ILogger Logger = LogManager.GetCurrentClassLogger();
+public static class Part2
+{
+    private static readonly ILogger Logger = LogManager.GetCurrentClassLogger();
 
-//     public static int GetTotalNumberOfRequiredInstructions(Map map)
-//     {
-//         var barcodeUnique = string.Concat(map.Barcodes);
+    public static Position GetPositionLight2026(Map map)
+    {
+        var corner = map.CornersValue().First();
+        var firstNode = corner.Neighbours.First();
 
-//         var barcode = new Barcode(barcodeUnique);
+        var layout = map.GetLayout(corner.Name, firstNode);
+        layout.Print();
 
-//         var totalNumberOfRequiredInstructions = barcode.GetNumberOfRequiredInstructions();
-
-//         Logger.Info($"Barcode: {barcode.Instructions} - Number of required instructions: {totalNumberOfRequiredInstructions}");
-
-//         return totalNumberOfRequiredInstructions;
-//     }
-// }
+        return map.Place(map.Orient(), 2026);
+    }
+}
