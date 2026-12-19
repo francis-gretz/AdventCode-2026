@@ -11,9 +11,9 @@ public class Layout
 
     public int N { get; set; }
 
-    public int[] X { get; set; } = [];
-
     public int[] Y { get; set; } = [];
+
+    public int[] X { get; set; } = [];
 
     public void Print()
     {

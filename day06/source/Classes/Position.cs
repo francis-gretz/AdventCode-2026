@@ -12,11 +12,6 @@ public sealed record Position : IComparable<Position>, IEquatable<Position>
         this.X = X;
     }
 
-    public Position Copy()
-    {
-        return new Position(Y, X);
-    }
-
     public void Deconstruct(out int y, out int x)
     {
         y = this.Y;

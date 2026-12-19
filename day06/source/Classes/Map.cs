@@ -48,8 +48,8 @@ public class Map
         {
             Side = this.Side,
             N = n,
-            X = [.. Enumerable.Repeat(-1, n + 1)],
             Y = [.. Enumerable.Repeat(-1, n + 1)],
+            X = [.. Enumerable.Repeat(-1, n + 1)],
         };
 
         var queue = new List<int> { c0, first };
@@ -73,8 +73,8 @@ public class Map
         for (var i = 0; i < queue.Count; i++)
         {
             int u = queue[i];
-            result.X[u] = i;
             result.Y[u] = 0;
+            result.X[u] = i;
         }
 
         int idx = 0;
@@ -109,7 +109,7 @@ public class Map
         var firstNeighbour = corner.Value.Neighbours.First();
         var layout = this.GetLayout(corner.Key, firstNeighbour);
 
-        for (var t = 0; t < 8; t++)
+        for (var t = 0; t < 9; t++)
         {
             if (!layout.Fits(t, this.Rules))
             {
@@ -123,7 +123,7 @@ public class Map
                     continue;
                 }
 
-                (layout.X[u], layout.Y[u]) = layout.Transform(t, layout.X[u], layout.Y[u]);
+                (layout.Y[u], layout.X[u]) = layout.Transform(t, layout.Y[u], layout.X[u]);
             }
 
             return layout;
