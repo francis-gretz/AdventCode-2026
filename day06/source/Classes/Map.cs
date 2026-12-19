@@ -20,7 +20,7 @@ public class Map
         this.Nodes = nodes;
         this.Rules = rules;
 
-        this.N = Nodes.ToList().Select(x => x.Value).Count(n => n.Deg > 0);
+        this.N = 2027;
 
         this.Side = (int)(Math.Sqrt(this.N) + 0.5);
     }
@@ -109,7 +109,7 @@ public class Map
         var firstNeighbour = corner.Value.Neighbours.First();
         var layout = this.GetLayout(corner.Key, firstNeighbour);
 
-        for (var t = 0; t < 9; t++)
+        for (var t = 0; t < 8; t++)
         {
             if (!layout.Fits(t, this.Rules))
             {

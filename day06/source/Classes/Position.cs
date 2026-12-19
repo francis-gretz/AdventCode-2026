@@ -48,11 +48,6 @@ public sealed record Position : IComparable<Position>, IEquatable<Position>
         return Y == other.Y && X == other.X;
     }
 
-    // public bool Equals(object? obj)
-    // {
-    //     return obj is Position other && Equals(other);
-    // }
-
     public override int GetHashCode()
     {
         return HashCode.Combine(Y, X);
