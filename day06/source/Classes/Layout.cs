@@ -45,7 +45,7 @@ public class Layout
         Logger.Info("");
     }
 
-    public Position Transform(int t, int x, int y)
+    public Position Transform(int t, int y, int x)
     {
         var result = new Position(y, x);
 
@@ -71,11 +71,11 @@ public class Layout
     public bool Fits(int t, List<Rule> rules)
     {
         var r0 = rules.First();
-        var p0 = this.Transform(t, this.X[r0.Key], this.Y[r0.Key]);
+        var p0 = this.Transform(t, this.Y[r0.Key], this.X[r0.Key]);
 
         foreach (var r in rules.Skip(1))
         {
-            var p = this.Transform(t, this.X[r.Key], this.Y[r.Key]);
+            var p = this.Transform(t, this.Y[r.Key], this.X[r.Key]);
             if (
                 p.X - p0.X != r.Position.X - r0.Position.X
                 || p.Y - p0.Y != r.Position.Y - r0.Position.Y
