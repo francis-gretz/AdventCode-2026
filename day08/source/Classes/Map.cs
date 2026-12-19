@@ -1,5 +1,3 @@
-using System.ComponentModel.DataAnnotations;
-using System.Text;
 using NLog;
 
 namespace day08.Classes;
@@ -10,23 +8,20 @@ public class Map
 
     public string Seed { get; }
 
-    public int PasswordStart { get; }
+    public long PasswordStart { get; set; }
 
     public int PasswordLength { get; }
 
     public int Step { get; set; }
 
-    // private StringBuilder sb;
-
     public string Text { get; set; }
 
-    public Map(string seed, int passwordStart, int passwordLength)
+    public Map(string seed, long passwordStart, int passwordLength)
     {
         Seed = seed;
         PasswordStart = passwordStart;
         PasswordLength = passwordLength;
 
-        // sb = new StringBuilder();
         Text = seed;
         Step = 1;
     }
@@ -50,10 +45,7 @@ public class Map
         Logger.Info($"{ditchBefore}");
         Logger.Info($"{ditchAfter}");
 
-        var textToCopy = new string([.. Text
-            .Skip(Step - 1)
-            .Take(Step)
-            .Reverse()]);
+        var textToCopy = new string([.. Text.Skip(Step - 1).Take(Step).Reverse()]);
 
         Text += textToCopy;
         Step++;

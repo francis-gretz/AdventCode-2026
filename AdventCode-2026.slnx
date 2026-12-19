@@ -3,6 +3,13 @@
   <Folder Name="/day06/source/">
     <Project Path="day06/source/day06.csproj" />
   </Folder>
+  <Folder Name="/day08/" />
+  <Folder Name="/day08/source/">
+    <Project Path="day08/source/day08.csproj" />
+  </Folder>
+  <Folder Name="/day08/tests/">
+    <Project Path="day08/tests/day08-Tests.csproj" />
+  </Folder>
   <Folder Name="/day10/" />
   <Folder Name="/day10/source/">
     <Project Path="day10/source/day10.csproj" />

@@ -1,4 +1,3 @@
-using System.Text;
 using NLog;
 
 namespace day08.Classes;
@@ -17,6 +16,7 @@ public static class Part1
             length = map.AddStep();
         }
 
-        return new string([.. map.Text.Skip(map.PasswordStart - 1).Take(map.PasswordLength)]);
+        var skip = (int)map.PasswordStart - 1;
+        return new string([.. map.Text.Skip(skip).Take(map.PasswordLength)]);
     }
 }
